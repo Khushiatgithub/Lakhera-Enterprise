@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    background-color: #FAF8F0;
+    color: #200E01;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: #8B0000;
+    color: #EDE7C7;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom Luxury Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #EDE7C7;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B0000;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5B0202;
+}
+
+/* Architectural Studio Glassmorphism & Effects */
+.glass-dark {
+  background: rgba(32, 14, 1, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 231, 199, 0.14);
+}
+
+.glass-cream {
+  background: rgba(237, 231, 199, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(32, 14, 1, 0.08);
+}
+
+.architectural-border {
+  border: 1px solid rgba(32, 14, 1, 0.12);
+}
+
+.architectural-dark-border {
+  border: 1px solid rgba(237, 231, 199, 0.12);
+}
+
+.gold-accent-border {
+  border: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #EDE7C7 0%, #FFFFFF 40%, #C5A059 70%, #EDE7C7 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Subtle metal sheen for luxury cards */
+.metal-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.metal-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 60%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: transform 0.8s ease;
+}
+.metal-sheen:hover::after {
+  transform: rotate(25deg) translate(20%, 20%);
+}
+
+/* Studio hairline divider */
+.hairline-cream {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(32, 14, 1, 0.15), transparent);
+}
+
+.hairline-dark {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 231, 199, 0.2), transparent);
+}
